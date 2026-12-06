@@ -1,13 +1,13 @@
 {
   "name": "agent-kit",
   "displayName": "Bruno's Agent & Skill Kit",
-  "version": "1.0.0",
-  "description": "Shared multi-project agent ecosystem with conditional rule modules and universal skills for UI playgrounds, fullstack features, testing, and documentation.",
+  "version": "2.0.0",
+  "description": "Lean, stack-agnostic agent kit with git safety guards, pre-commit code review, feature discovery, and self-evolving workflow rules.",
   "author": "Bruno Martins",
   "repository": "https://github.com/bmartinsdev/agent-kit",
   "suggestedPrompts": [
-    "Audit this project with project-onboarding-auditor and wire conditional rules",
-    "Design and build a new UI component in the playground first",
-    "Sync documentation, task specs, and test suites for recent changes"
+    "Scan existing capabilities with feature-discovery before planning this feature",
+    "Run a pre-commit code-reviewer audit on my current changes",
+    "Approved — close the change and commit"
   ]
 }
