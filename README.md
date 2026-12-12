@@ -9,7 +9,7 @@ A minimal, stack-agnostic Antigravity plugin providing **git safety hooks**, **1
 ```mermaid
 flowchart TD
     subgraph Kit["🛠️ agent-kit (Lean Global Plugin)"]
-        Hooks["🔒 Hooks & Guards\n• PreToolUse (blocks raw git commit/push/add & ad-hoc test-*.ts)\n• SessionStart (silent unless agent-kit itself is behind origin)"]
+        Hooks["🔒 Hooks & Guards\n• PreToolUse (blocks raw git commit/push/add & ad-hoc test-*.ts)\n• SessionStart (fetches origin/main and auto-fast-forwards cleanly)"]
         GlobalRules["📜 Global Rules (rules/AGENTS.md)\n• Git discipline & close-change\n• Project AGENTS.md over generic rulebooks\n• Live browser visual checks for UI\n• Single pre-approval code-reviewer gate"]
         Skills["⚡ 3 Universal Skills\n• feature-discovery\n• close-change\n• kit-evolver"]
         Agent["🤖 1 Specialist Agent\n• code-reviewer"]
@@ -47,7 +47,7 @@ flowchart TD
 ## 🔒 Hooks (`hooks.json`)
 
 - **`PreToolUse` (`scripts/pre-tool-guard.sh`)**: Blocks raw `git add`, `git commit`, `git push`, and ad-hoc `test-*.ts`/`test-*.js` scripts while preserving sandbox prompts.
-- **`SessionStart` (`scripts/session-start.py`)**: Outputs `{}` with zero token overhead unless `~/.gemini/config/plugins/agent-kit` itself is behind `origin`.
+- **`SessionStart` (`scripts/session-start.py`)**: Quietly fetches `origin/main` on new sessions, returns merged `evolve/*` branches to `main`, and fast-forwards `agent-kit` automatically (only prompting if local edits or unmerged commits block fast-forwarding).
 
 ---
 
